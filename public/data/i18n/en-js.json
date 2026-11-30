@@ -1437,5 +1437,7 @@
 "Salle à balcons : concert ou culte": "Balcony hall: concert or worship",
 "Stade : rassemblement": "Stadium: gathering",
 "Stade : concert": "Stadium: concert",
-"Pupitre / chaire de l'orateur": "Speaker's lectern / pulpit"
+"Pupitre / chaire de l'orateur": "Speaker's lectern / pulpit",
+"À pleine puissance, # % de la surface serait très forte : réglez le volume sous le maximum, surtout près des enceintes": "At full power, # % of the area would be very loud: set the volume below maximum, especially near the speakers",
+"à pleine puissance, trop fort pour cette salle, donc réglez le volume d'environ # dB sous le maximum": "at full power, too loud for this room, so set the volume about # dB below maximum"
 }

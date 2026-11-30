@@ -2100,10 +2100,24 @@ function showBanner(sv){
     d.remove();hold=false};
   // si la personne commence à modifier sans choisir : on garde l'ancienne salle en attente
   const w=setInterval(()=>{if(!$('resume')){clearInterval(w);return}let c;try{c=encodeState()}catch(e){return}if(c!==base){d.remove();hold=false;clearInterval(w)}},1500)}
+// lien partageable : #s=<code de la salle>
+const hashCode=()=>{const m=/[#&]s=([^&]+)/.exec(location.hash);if(!m)return'';try{return decodeURIComponent(m[1])}catch(e){return''}};
 setTimeout(()=>{try{base=encodeState()}catch(e){return}
-  const sv=get(),pk=/[?&]pack=/.test(location.search);
+  const sv=get(),pk=/[?&]pack=/.test(location.search),hc=hashCode();
+  if(hc){try{loadState(JSON.parse(decodeURIComponent(escape(atob(hc)))));base=encodeState();last=base}catch(e){}
+    setInterval(autosave,2500);return}
   if(sv&&sv.code&&sv.code!==base&&!pk)showBanner(sv);
   setInterval(autosave,2500)},1800);
+const _qs=window.quoteExtras;
+window.quoteExtras=function(){_qs.apply(this,arguments);
+  const mb=document.getElementById('mbody');if(!mb||document.getElementById('qlink'))return;
+  let c='';try{c=encodeState()}catch(e){return}
+  const url=location.origin+location.pathname+'#s='+encodeURIComponent(c);
+  mb.insertAdjacentHTML('beforeend','<button type="button" class="pill" id="qlink" style="width:100%;margin-top:8px"></button>');
+  const b=document.getElementById('qlink'),lab=L('🔗 Copier le lien de ma salle','🔗 Copy my room link');b.textContent=lab;
+  b.onclick=()=>{const done=()=>{b.textContent=L('✓ Lien copié. Collez-le dans un message.','✓ Link copied. Paste it into a message.');setTimeout(()=>{b.textContent=lab},3500)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,()=>{window.prompt(L('Copiez ce lien :','Copy this link:'),url)});
+    else window.prompt(L('Copiez ce lien :','Copy this link:'),url)}};
 
 // --- 2. Envoyer à Pyramide Record (Netlify Forms) ---
 const _qe=window.quoteExtras;

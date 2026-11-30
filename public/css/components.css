@@ -601,3 +601,10 @@
 /* Fix: .section / .section-sm reset horizontal padding on elements that are also .wrap,
    leaving their content flush with the screen edge on phones and misaligned with header/footer. */
 .section.wrap, .section-sm.wrap, .page-hero.wrap { padding-left: var(--gutter); padding-right: var(--gutter); }
+
+/* Mobile menu: surface the quote tool and Contact in the main list (they also live in "Plus" on desktop) */
+.nav-mobile-extra { display: none; }
+@media (max-width: 900px) {
+  .nav__menu > .nav-mobile-extra { display: block; }
+  .nav__dropdown-menu a[href$="configurateur.html"], .nav__dropdown-menu a[href$="contact.html"] { display: none; }
+}

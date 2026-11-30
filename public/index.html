@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=3">
-<link rel="stylesheet" href="css/components.css?v=8">
+<link rel="stylesheet" href="css/components.css?v=9">
 <style>
   /* Home-specific composition (built only from design-system tokens) */
   .hero { position: relative; padding: var(--sp-9) 0 0; overflow: hidden; }
@@ -48,6 +48,7 @@
     .hero__cta .btn--lg { padding: 13px 24px; }
     .waveform--ambient { margin-top: var(--sp-5); height: 130px; }
   }
+  @media (max-width:640px) and (max-height:720px){ .hero__more { display:none; } }
   /* Ambient waveform variant — taller, gradient-filled, alternating ember/steel
      bars, edges faded rather than cut off. Additive on top of the base
      .waveform class in components.css (which is unaffected). */
@@ -242,6 +243,8 @@
       <a data-i18n="a17a1e29" class="nav__link" href="pages/promo.html">Nos Artistes</a>
       <a data-i18n="4ea584b7" class="nav__link" href="pages/academy.html">Academy</a>
       <a data-i18n="0b9d2b23" class="nav__link" href="pages/blog.html">Blog</a>
+      <a data-i18n="eaead162" class="nav__link nav-mobile-extra" href="pages/configurateur.html">Configurateur 3D</a>
+      <a data-i18n="b37456c4" class="nav__link nav-mobile-extra" href="pages/contact.html">Contact</a>
       <div class="nav__dropdown" id="nav-more">
         <button class="nav__link nav__dropdown-toggle" aria-expanded="false" aria-haspopup="true">
           <span data-i18n="2d05d0f1">Plus</span> <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>

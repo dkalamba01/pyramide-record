@@ -18,6 +18,11 @@
   .page-hero h1 { font-family:var(--font-display); font-weight:400; font-size:var(--fs-h1); line-height:var(--lh-tight); max-width:14ch; margin:var(--sp-3) 0 var(--sp-4); }
   .page-hero .lede { max-width:620px; }
 
+  .live-panel { margin-bottom:var(--sp-6); }
+  .live-panel[hidden] { display:none; }
+  .live-frame { position:relative; aspect-ratio:16/9; background:#000; border:1px solid var(--hair-2); border-radius:12px; overflow:hidden; }
+  .live-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .live-note { margin:var(--sp-4) 0 var(--sp-3); max-width:560px; }
   .filters { display:flex; gap:var(--sp-2); flex-wrap:wrap; margin-bottom:var(--sp-6); }
   .filter { font-size:var(--fs-xs); letter-spacing:var(--ls-wide); text-transform:uppercase; color:var(--sand); background:transparent; border:1px solid var(--hair-2); border-radius:20px; padding:8px 16px; cursor:pointer; transition:all var(--dur-fast) var(--ease); }
   .filter:hover { border-color:var(--gold-dim); color:var(--bone); }
@@ -135,6 +140,12 @@
       <button data-i18n="65c821a5" class="filter" data-filter="live">Live</button>
     </div>
 
+    <div class="live-panel" id="live-panel" hidden>
+      <div class="live-frame" id="live-frame"></div>
+      <p data-i18n="c38cbca4" class="muted live-note">Pas de direct en ce moment ? Les prochains lives sont annoncés sur notre chaîne YouTube.</p>
+      <a data-i18n="48f42372" class="btn" href="https://www.youtube.com/@pyramiderecord566/live" target="_blank" rel="noopener">Voir la chaîne YouTube</a>
+    </div>
+
     <div class="gal gal--photos">
       <div class="gal__item wide" data-cat="studio"><img data-i18n-attr="alt:291cde5a" src="../assets/images/studio-regie-large.jpg" alt="Régie — Pyramide Record" loading="lazy" decoding="async"></div>
       <div class="gal__item tall" data-cat="sessions"><img data-i18n-attr="alt:f7d66549" src="../assets/images/gallery/session-voix.jpg" alt="Session voix — Pyramide Record" loading="lazy" decoding="async"></div>
@@ -208,17 +219,31 @@
   (function(){
     var filters = document.querySelectorAll('.filter');
     var items = document.querySelectorAll('.gal--photos .gal__item');
-    filters.forEach(function(btn){
-      btn.addEventListener('click', function(){
-        filters.forEach(function(f){ f.classList.remove('is-active'); });
-        btn.classList.add('is-active');
-        var cat = btn.getAttribute('data-filter');
-        items.forEach(function(item){
-          var show = cat === 'all' || item.getAttribute('data-cat') === cat;
-          item.classList.toggle('is-hidden', !show);
-        });
+    var grid = document.querySelector('.gal--photos');
+    var panel = document.getElementById('live-panel');
+    var frame = document.getElementById('live-frame');
+    var LIVE_SRC = 'https://www.youtube.com/embed/live_stream?channel=UC-LhBpoxZQaOpEkWjO5KDpQ&rel=0';
+    function select(btn){
+      filters.forEach(function(f){ f.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      var cat = btn.getAttribute('data-filter');
+      var isLive = cat === 'live';
+      panel.hidden = !isLive;
+      grid.style.display = isLive ? 'none' : '';
+      if (isLive && !frame.firstChild) {
+        var f = document.createElement('iframe');
+        f.src = LIVE_SRC; f.title = 'Pyramide Record — Live';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.setAttribute('allowfullscreen','');
+        frame.appendChild(f);
+      }
+      items.forEach(function(item){
+        var show = cat === 'all' || item.getAttribute('data-cat') === cat;
+        item.classList.toggle('is-hidden', !show);
       });
-    });
+    }
+    filters.forEach(function(btn){ btn.addEventListener('click', function(){ select(btn); }); });
+    if (location.hash === '#live') { var lb = document.querySelector('.filter[data-filter="live"]'); if (lb) select(lb); }
   })();
 </script>
 

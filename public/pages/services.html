@@ -52,6 +52,7 @@
   .hub__go { font-size:var(--fs-eyebrow); letter-spacing:var(--ls-wide); text-transform:uppercase; color:var(--gold); }
   @media(max-width:600px){ .svc__rentals{grid-template-columns:1fr} }
   @media(max-width:820px){ .svc{grid-template-columns:1fr; gap:var(--sp-3); padding:var(--sp-6) 0} }
+  .svc__fold{margin-top:var(--sp-3)} .svc__fold>summary{cursor:pointer;color:var(--blue);font-size:var(--fs-sm);letter-spacing:var(--ls-wide);padding:var(--sp-2) 0;list-style:none} .svc__fold>summary::-webkit-details-marker{display:none} .svc__fold>summary::after{content:' +';} .svc__fold[open]>summary::after{content:' −';} .svc__fold .svc__rentals{margin-top:var(--sp-3)}
 </style>
 <link rel="icon" type="image/png" href="../assets/images/logo.png">
 <link rel="apple-touch-icon" href="../assets/images/logo.png">
@@ -282,21 +283,24 @@
       <div class="svc__body">
         <h2 data-i18n="be2b403d" class="svc__title">Location d'instruments</h2>
         <p data-i18n="5c8b9268">Élargissez votre palette sonore sans l'investissement d'achat. Pyramide Record met à votre disposition une sélection d'<strong>instruments et de claviers de haute qualité</strong> pour enrichir vos compositions et vos sessions.</p>
-        <div class="svc__rentals">
-          <div><b data-i18n="13c54a3b">Piano Yamaha</b><span data-i18n="84cef330">150 $ / jour</span></div>
-          <div><b data-i18n="46be3800">Mixeur</b><span data-i18n="8e610974">200 $ / jour</span></div>
-          <div><b data-i18n="d3a67b74">Octapad Alesis</b><span data-i18n="2bfa2b25">100 $ / jour</span></div>
-          <div><b data-i18n="fecf9b80">Octapad Yamaha</b><span data-i18n="3fe41024">50 $ / jour</span></div>
-          <div><b data-i18n="2a73dd94">Carte son</b><span data-i18n="2bfa2b25">100 $ / jour</span></div>
-          <div><b data-i18n="e69321a8">Batterie (5 pièces)</b><span data-i18n="84cef330">150 $ / jour</span></div>
-          <div><b data-i18n="323f311e">Snare</b><span data-i18n="6f1f525e">60 $ / jour</span></div>
-          <div><b data-i18n="cec7183a">Pédale Autotune</b><span data-i18n="7954d611">70 $ / jour</span></div>
-          <div><b data-i18n="9ac13f2a">Autotune Tascam</b><span data-i18n="7954d611">70 $ / jour</span></div>
-          <div><b data-i18n="55fa8ad0">Guitare acoustique</b><span data-i18n="f4dd7d4a">30 $ / jour</span></div>
-          <div><b data-i18n="4cae00b5">Guitare basse</b><span data-i18n="f4dd7d4a">30 $ / jour</span></div>
-          <div><b data-i18n="9162668e">Micro dynamique</b><span data-i18n="5d933130">5 $ / jour / pièce</span></div>
-          <div><b data-i18n="08df586b">Micro phantôme</b><span data-i18n="47fdc022">10 $ / jour / pièce</span></div>
-        </div>
+        <details class="svc__fold">
+          <summary><span data-i18n="8bfbbe43">Voir les tarifs de location (13 articles)</span></summary>
+          <div class="svc__rentals">
+            <div><b data-i18n="13c54a3b">Piano Yamaha</b><span data-i18n="84cef330">150 $ / jour</span></div>
+            <div><b data-i18n="46be3800">Mixeur</b><span data-i18n="8e610974">200 $ / jour</span></div>
+            <div><b data-i18n="d3a67b74">Octapad Alesis</b><span data-i18n="2bfa2b25">100 $ / jour</span></div>
+            <div><b data-i18n="fecf9b80">Octapad Yamaha</b><span data-i18n="3fe41024">50 $ / jour</span></div>
+            <div><b data-i18n="2a73dd94">Carte son</b><span data-i18n="2bfa2b25">100 $ / jour</span></div>
+            <div><b data-i18n="e69321a8">Batterie (5 pièces)</b><span data-i18n="84cef330">150 $ / jour</span></div>
+            <div><b data-i18n="323f311e">Snare</b><span data-i18n="6f1f525e">60 $ / jour</span></div>
+            <div><b data-i18n="cec7183a">Pédale Autotune</b><span data-i18n="7954d611">70 $ / jour</span></div>
+            <div><b data-i18n="9ac13f2a">Autotune Tascam</b><span data-i18n="7954d611">70 $ / jour</span></div>
+            <div><b data-i18n="55fa8ad0">Guitare acoustique</b><span data-i18n="f4dd7d4a">30 $ / jour</span></div>
+            <div><b data-i18n="4cae00b5">Guitare basse</b><span data-i18n="f4dd7d4a">30 $ / jour</span></div>
+            <div><b data-i18n="9162668e">Micro dynamique</b><span data-i18n="5d933130">5 $ / jour / pièce</span></div>
+            <div><b data-i18n="08df586b">Micro phantôme</b><span data-i18n="47fdc022">10 $ / jour / pièce</span></div>
+          </div>
+        </details>
       </div>
     </article>
 

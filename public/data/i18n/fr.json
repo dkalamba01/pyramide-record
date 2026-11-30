@@ -725,6 +725,7 @@
 "67c2e558": "Parfois, la meilleure égalisation n'est pas une égalisation du tout — c'est un changement de note ou de rythme dans la ligne de basse. Un motif de basse constant qui joue exactement sur chaque frappe du kick laisse peu de place pour respirer. Un motif qui laisse volontairement de l'espace autour des coups de kick les plus importants règle souvent le conflit avant même d'ouvrir un plugin.",
 "67df1dc6": "Distance de sécurité du larsen",
 "67e2f800": "Airtel Money",
+"67fba2f3": "×",
 "6813f3fb": "<strong>Billetterie pour vos concerts</strong> : un bouton de réservation sur votre page, vers la billetterie de votre choix, dont Iris Events",
 "681d1c85": "Kimbangi <span style=\"color:var(--ash)\">(avec <a class=\"link\" href=\"henri-papa-mulaja.html\">Henri Papa Mulaja</a>)</span>",
 "683e226f": "Chant de Noël - Douce Nuit <span style=\"color:var(--ash)\">(avec <a class=\"link\" href=\"groupe-pyramide.html\">Groupe Pyramide</a>, <a class=\"link\" href=\"elvie-pambu.html\">Elvie Pambu</a>, <a class=\"link\" href=\"billy-kabongo.html\">Billy Kabongo</a>, <a class=\"link\" href=\"deborah-luvi.html\">Deborah Luvi</a>)</span>",
@@ -1029,6 +1030,8 @@
 "961763d3": "Dan Ngoy",
 "96184843": "Son titre « Laodicée », issu de son EP de 2018 <em>Il Reviendra Certainement</em> et devenu l'un de ses morceaux les plus marquants, a été produit chez <strong>Pyramide Record</strong>.",
 "965e0b4f": "Non symétrique, niveau grand public.",
+"970e0053": "<b>1</b> Choisissez la salle",
+"974db95c": "<b>2</b> Placez le matériel",
 "975b8e8f": "Boutique — Pyramide Record · Kinshasa",
 "977695e0": "Découvrez Acsa Olangi Kaseya, artiste gospel ayant enregistré chez Pyramide Record.",
 "977a19a4": "Strike MultiPad (Octapad) <span class=\"brand\">Alesis</span>",
@@ -1298,6 +1301,7 @@
 "bd2eda2b": "Elvie Pambu",
 "bd3db086": "Concerts et spectacles",
 "bd847498": "+ Ligne libre",
+"bd8cd475": "<b>3</b> Demandez votre devis",
 "bde16051": "Louons Jésus <span style=\"color:var(--ash)\">(feat. <a class=\"link\" href=\"mom-generose-wamudjulu.html\">Mom Génerose Wamudjulu</a>)</span>",
 "be04c09c": "Je te dis Merci <span style=\"color:var(--ash)\">(feat. Deborah Luvi)</span>",
 "be2b403d": "Location d'instruments",
@@ -1622,6 +1626,7 @@
 "e8048c52": "En 5 étapes",
 "e814ba10": "La plupart des Octapads sont livrés avec une sélection décente de sons préchargés. Cependant, le véritable potentiel réside dans l'exploration. Quelques conseils :",
 "e83435a6": "Découvrez Henoch Junior Yamba, artiste gospel ayant enregistré chez Pyramide Record.",
+"e896871b": "💬 Demander ce devis sur WhatsApp",
 "e8def902": "Posa na Yo (J'ai soif de Toi)",
 "e8f99dd4": "Choisissez une famille, puis ouvrez directement le service qui vous intéresse.",
 "e8ff864c": "Prisonnier de son amour",
@@ -1796,6 +1801,5 @@
 "ff2929ca": "Carré",
 "ff467d00": "Le plan 3D ne peut pas s'afficher",
 "ff7a939f": "Enregistrement · Mixage<a class=\"bio-release-listen\" href=\"https://youtu.be/MoFntbFaW88\" target=\"_blank\" rel=\"noopener\">Écouter →</a>",
-"ff93a537": "Tarif Essentiel confirmé. Tarifs Complet et Signature proposés à titre indicatif — à valider avant mise en ligne. Résiliable à tout moment.",
-"062fbad0": "Plan 3D de votre salle avec le matériel choisi"
+"ff93a537": "Tarif Essentiel confirmé. Tarifs Complet et Signature proposés à titre indicatif — à valider avant mise en ligne. Résiliable à tout moment."
 }

@@ -661,7 +661,7 @@
 "Micro cravate ou serre-tête": "Lavalier or headset mic",
 "Micro cravate sans fil": "Wireless lavalier mic",
 "Micro cravate sans fil, liberté de mouvement": "Wireless lavalier mic, freedom of movement",
-"Micro de l'orateur": "Speaker's mic",
+"Micro de l'orateur": "Speaker's microphone",
 "Micro de rechange pour le pasteur": "Spare microphone for the pastor",
 "Micro du chanteur principal": "Lead singer's microphone",
 "Micro du pasteur": "Pastor's microphone",
@@ -1430,5 +1430,12 @@
 "🔗 _Code de la salle (pour la retrouver)_ :": "🔗 _Room code (to find it again)_:",
 "🗑 Supprimer": "🗑 Delete",
 "🗣 Clarté (écho)": "🗣 Clarity (echo)",
-"🪑 Poser des chaises": "🪑 Place chairs"
+"🪑 Poser des chaises": "🪑 Place chairs",
+"Amphithéâtre : conférence": "Amphitheatre: conference",
+"Amphithéâtre : concert": "Amphitheatre: concert",
+"Salle à balcons : conférence": "Balcony hall: conference",
+"Salle à balcons : concert ou culte": "Balcony hall: concert or worship",
+"Stade : rassemblement": "Stadium: gathering",
+"Stade : concert": "Stadium: concert",
+"Pupitre / chaire de l'orateur": "Speaker's lectern / pulpit"
 }

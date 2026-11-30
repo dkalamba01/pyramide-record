@@ -469,7 +469,7 @@ const EVQ={
  amph:{pmic:[1,1,1],cmic:[2,4,6],stand:[3,5,7],kbd:[1,1,1],mon:[2,4,4],spk:[4,6,10],mix:[1,1,2],amp:[1,2,3],eq:[1,1,2],pwr:[1,1,2],cam:[2,3,4],tri:[2,3,4],cap:[1,1,2],ai:[1,1,1],lap:[1,1,1]},
  balc:{pmic:[1,1,1],cmic:[2,4,6],stand:[3,5,7],kbd:[1,1,1],mon:[2,4,4],spk:[4,6,8],mix:[1,1,2],amp:[1,2,3],eq:[1,1,2],pwr:[1,1,2],cam:[2,3,4],tri:[2,3,4],cap:[1,1,2],ai:[1,1,1],lap:[1,1,1]},
  stad:{pmic:[1,1,2],cmic:[4,6,8],stand:[5,7,9],kbd:[1,2,2],mon:[4,6,8],spk:[8,12,16],mix:[1,2,2],amp:[2,4,6],eq:[2,2,3],pwr:[2,2,3],cam:[3,4,6],tri:[3,4,6],cap:[1,2,2],ai:[1,2,2],lap:[1,1,2]}};
-const evSlots=k=>CH_SLOTS.map(sl=>{const a=EVQ[k][sl.id]||(sl.id==='piano'||sl.id==='stl'||sl.ins?[0,0,0]:[1,1,1]),o=sl.id==='spk'?sl.o.concat([P('Système line array professionnel',null,0,'Pour très grand public, devis sur demande')]):sl.o;return Object.assign({},sl,{o,q:{s:a[0],m:a[1],l:a[2]}})});
+const evSlots=k=>CH_SLOTS.map(sl=>{const a=EVQ[k][sl.id]||(sl.id==='piano'||sl.id==='stl'||sl.ins?[0,0,0]:[1,1,1]),o=sl.id==='spk'?sl.o.concat([P('Système line array professionnel',null,0,'Pour très grand public, devis sur demande')]):sl.o;const VL={pmic:'Micro de l\'orateur',spk:'Enceintes vers le public',pulp:'Pupitre / chaire de l\'orateur'};return Object.assign({},sl,{o,q:{s:a[0],m:a[1],l:a[2]}},VL[sl.id]?{l:VL[sl.id]}:{})});
 const EVKITS={budget:{n:'Kit budget',s:{pmic:0,spk:1,mix:0,stand:0}},full:{n:'Kit complet + direct',s:Object.assign({},CH_KITS.full.s,{spk:1})}};
 const stageC=()=>rm==='stad'&&ven.stage==='center',isRound=()=>rm==='stad'&&ven.shape==='round',stageSz=(W,D)=>stageC()?[Math.min(W*.35,22),Math.min(D*.22,14)]:[Math.min(W*.8,rm==='stad'?30:26),3.2];
 const placeVen=(s,i,q,W,D)=>{if(s.back)return[0,.35,-D/2+.5];
@@ -1363,7 +1363,13 @@ const PACKS=[
  {n:'Conférence / mariage',d:'location, quelques jours',de:'rental, a few days',rent:true,ev:'conf',sz:'s',s:{pmic:0,stand:0,spk:0,mix:0}},
  {n:'Studio podcast',d:'2 personnes',rm:'pod',sz:'s',kit:'full'},
  {n:'Studio débutant',d:'enregistrer voix et instruments',rm:'rec',sz:'s',kit:'budget'},
- {n:'Studio vidéo',d:'tournage et montage',rm:'vid',sz:'s',kit:'budget'}];
+ {n:'Studio vidéo',d:'tournage et montage',rm:'vid',sz:'s',kit:'budget'},
+ {n:'Amphithéâtre : conférence',d:'petit amphithéâtre, parole et projection',de:'small amphitheatre, speech and projection',rm:'amph',sz:'s',kit:'budget'},
+ {n:'Amphithéâtre : concert',d:'amphithéâtre moyen, son complet + direct',de:'medium amphitheatre, full sound + live stream',rm:'amph',sz:'m',kit:'full'},
+ {n:'Salle à balcons : conférence',d:'petite salle, parole et projection',de:'small hall, speech and projection',rm:'balc',sz:'s',kit:'budget'},
+ {n:'Salle à balcons : concert ou culte',d:'salle moyenne, son complet + direct',de:'medium hall, full sound + live stream',rm:'balc',sz:'m',kit:'full'},
+ {n:'Stade : rassemblement',d:'petit stade, sonorisation de base',de:'small stadium, basic sound system',rm:'stad',sz:'s',kit:'budget'},
+ {n:'Stade : concert',d:'stade moyen, son complet + direct',de:'medium stadium, full sound + live stream',rm:'stad',sz:'m',kit:'full'}];
 function applyPack(i){const P=PACKS[i];if(P.ev)setEvt(P.ev);else{setEvt('church');switchRoom(P.rm)}rmode=P.rent?'rent':'buy';if(ROOMS[rm].sizes[P.sz])setSize(P.sz);
   const ks=P.s||(KITS[P.kit]&&KITS[P.kit].s)||{};sel={};qov={};for(const id in ks){const sl=SLOTS.find(z=>z.id===id),o=sl&&sl.o[ks[id]];if(o&&vis(o)&&(optState(o)!=='soon'||ADMIN))sel[id]=ks[id]}
   applyScr();_pk={i,snap:JSON.stringify(sel)};refresh();setTab('mat')}
@@ -1470,6 +1476,11 @@ function advice(){const {W,D}=SIZES[size],A=Math.round(W*D),v=ROOMS[rm].venue,bi
   o.push(['Alimentation',(n>200||v?'Prévoir une alimentation électrique dédiée au son et un stabilisateur de tension. ':'Prévoir un stabilisateur de tension. ')+(act('pwr')?'Une alimentation de secours est incluse dans votre sélection.':'Une alimentation de secours (onduleur) évite les coupures en plein usage.')]);
   o.push(['Installation',inst?'Installation, câblage, réglages et formation par '+'Pyramide Record : inclus à la demande, sur devis.':'L\'installation, le câblage, les réglages et la formation peuvent être assurés par Pyramide Record, sur devis.']);
   o.push(['Qualité',`${LV[lvl].n} : ${LV[lvl].d}`]);
+  // Mode simple : texte client sans jargon technique (RT60, dB par enceinte, inclinaison...). Le détail reste en mode avancé.
+  if(document.documentElement.getAttribute('data-cfg')==='simple'){for(let i=o.length-1;i>=0;i--){const e=o[i];
+    if(e[0]==='Niveau conseillé par enceinte')o.splice(i,1);
+    else if(e[0]==='Acoustique'&&!/^Plein air/.test(e[1])){const r=acoustics(fillPct);if(!r.out){const qq=rateRt(r.rt);e[1]=LL('Compréhension de la parole dans la salle : '+qq.t.toLowerCase()+'. ','Speech clarity in the room: '+TR(qq.t).toLowerCase()+'. ')+(qq.i>=2?LL('Des rideaux, des panneaux acoustiques, une moquette ou un tapis amélioreront nettement la clarté. Nos techniciens vous conseillent sur place.','Heavy curtains, acoustic panels, carpet or rugs will clearly improve clarity. Our technicians will advise you on site.'):'')}}
+    else if(e[0]==='Couverture sonore'){const st=covStats();if(st)e[1]=LL(st.pct+' % de la '+(zcur()&&zcur().n?'zone choisie':'salle')+' est bien couverte par le son.'+(st.pct<85?' Nos techniciens peuvent ajouter ou orienter des enceintes pour mieux couvrir la salle.':''),st.pct+'% of the '+(zcur()&&zcur().n?'selected zone':'room')+' is well covered by sound.'+(st.pct<85?' Our technicians can add or aim speakers to cover the room better.':''))}}}
   return o}
 // ===== Foule et acoustique =====
 let crowdPts=[],fillPct=0,fillMode='sit',covMode='lvl';const cp=(x,y,z)=>{crowdPts.push([x,y,z])};

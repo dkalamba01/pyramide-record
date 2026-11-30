@@ -64,7 +64,7 @@
 .flt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.flt .chip{font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--hair-2,#2a3344);background:transparent;color:inherit;cursor:pointer}.flt .chip.on{background:var(--gold,#f2b632);color:#111}
 .tool .shr{float:right;font-size:12px;padding:5px 10px;margin:-2px 0 0 8px}.tool .go{display:inline-block;margin-top:8px;font-size:14px;color:var(--gold,#f2b632)}
 .nrg .it{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}.nrg .it span{flex:1}.nrg .it input{width:68px!important}.nrg .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 24px}
-.tool.wide{grid-column:1/-1}.tool .res{margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(242,182,50,.12);font-size:14px}.tool .res.bad{background:rgba(220,70,50,.18)}.tool .res.ok{background:rgba(70,170,110,.18)}
+.tool.is-capped{display:none}.tools-more{text-align:center;margin-top:24px}.tools-more[hidden]{display:none}.tool.wide{grid-column:1/-1}.tool .res{margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(242,182,50,.12);font-size:14px}.tool .res.bad{background:rgba(220,70,50,.18)}.tool .res.ok{background:rgba(70,170,110,.18)}
 .tool input[type=text],.tool textarea{font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--hair-2,#2a3344);background:transparent;color:inherit;width:100%;box-sizing:border-box}
 .tool .meter{height:14px;border-radius:7px;background:#2a3344;overflow:hidden;margin:8px 0}.tool .meter i{display:block;height:100%;width:0;background:var(--gold,#f2b632);transition:width .08s}
 .tool .needle{position:relative;height:26px;border-radius:13px;background:#2a3344;margin:10px 0}.tool .needle i{position:absolute;top:2px;width:4px;height:22px;border-radius:2px;background:var(--gold,#f2b632);left:50%;transition:left .1s}.tool .needle b{position:absolute;left:50%;top:0;width:2px;height:26px;background:#46aa6e}
@@ -446,6 +446,14 @@ function bud(){var t=$('bt').value,n=+$('bp').value||1,B=+$('bb').value||0,L=PK[
 [].forEach.call(document.querySelectorAll('.tool'),function(t){var a=document.createElement('a');a.className='chip shr no-print';a.textContent='Partager';a.href='#';a.onclick=function(e){e.preventDefault();var u='https://pyramidrecord.com/pages/outils.html#'+t.id,m=t.querySelector('h2').textContent+' (gratuit) : '+u;window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank')};t.insertBefore(a,t.firstChild)});
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('/sw-outils.js').catch(function(){});
 })();
+
+(function(){var CAP=6,open=false,tools=[].slice.call(document.querySelectorAll('.tool')),chips=[].slice.call(document.querySelectorAll('#flt .chip')),grid=document.querySelector('.tools');
+var wrap=document.createElement('div');wrap.className='tools-more';wrap.innerHTML='<button type="button" class="btn btn--ghost">Voir tous les outils</button>';grid.parentNode.insertBefore(wrap,grid.nextSibling);
+function upd(){var on=document.querySelector('#flt .chip.on'),all=!on||!on.dataset.f,cap=all&&!open;tools.forEach(function(t,i){t.classList.toggle('is-capped',cap&&i>=CAP)});wrap.hidden=!cap}
+wrap.firstChild.onclick=function(){open=true;upd()};
+chips.forEach(function(b){b.addEventListener('click',upd)});
+if(location.hash&&document.querySelector(location.hash.replace(/[^#\w-]/g,'')))open=true;
+upd()})();
 </script>
 </body>
 </html>

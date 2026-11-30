@@ -17,3 +17,24 @@ document.addEventListener('click', function (e) {
   if (!n) return;
   try { window.umami.track(n, { page: location.pathname, label: (a.textContent || '').trim().slice(0, 40) }); } catch (err) {}
 }, true);
+
+/* Cloudflare Web Analytics : mesure de vitesse, seulement chez 1 visiteur sur 5, après l'affichage, sur le vrai site. */
+(function () {
+  if (!/^(www\.)?pyramidrecord\.com$/.test(location.hostname)) return;
+  var on = false;
+  try {
+    var v = localStorage.getItem('pr-cf');
+    if (v === null) { v = Math.random() < 0.2 ? '1' : '0'; localStorage.setItem('pr-cf', v); }
+    on = v === '1';
+  } catch (e) { on = Math.random() < 0.2; }
+  if (!on) return;
+  function load() {
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', '{"token": "4a803e46369d446eb230cb262056e049"}');
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') setTimeout(load, 1500);
+  else window.addEventListener('load', function () { setTimeout(load, 1500); });
+})();

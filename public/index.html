@@ -37,6 +37,17 @@
   .hero__more a { color:var(--bone); text-decoration:underline; text-decoration-color:var(--gold-dim); text-underline-offset:3px; }
   .hero__more a:hover, .hero__more a:focus-visible { color:var(--gold-bright); text-decoration-color:currentColor; }
   .hero__cta { display:flex; align-items:center; gap:var(--sp-5); flex-wrap:wrap; }
+  /* mobile: tighter hero so the waveform shows above the fold */
+  @media (max-width:640px){
+    .hero { padding-top: var(--sp-5); }
+    .hero h1 { margin-bottom: var(--sp-3); }
+    .hero .lede { margin-bottom: var(--sp-4); }
+    .hero__more { margin: 0 0 var(--sp-4); }
+    .hero__cta { gap: var(--sp-3) var(--sp-4); }
+    .hero .lede { font-size: 16px; line-height: 1.6; }
+    .hero__cta .btn--lg { padding: 13px 24px; }
+    .waveform--ambient { margin-top: var(--sp-5); height: 130px; }
+  }
   /* Ambient waveform variant — taller, gradient-filled, alternating ember/steel
      bars, edges faded rather than cut off. Additive on top of the base
      .waveform class in components.css (which is unaffected). */
@@ -266,7 +277,7 @@
       <p data-i18n="8dd7eee0" class="eyebrow">Kinshasa — RD Congo</p>
       <h1 data-i18n="8b6579bb">Votre son,<br>en pleine <span class="ital" style="color:var(--gold-bright)">résonance.</span></h1>
       <p data-i18n="09748ebb" class="lede">Enregistrement, mixage et mastering — formés au programme de la légende du mixage <b style="color:var(--bone)">Tony Maserati</b>, livrés de Kinshasa au monde entier.</p>
-      <p data-i18n="ade9eb32" class="hero__more">Aussi chez nous : <a href="pages/services.html#live">sonorisation et live</a> · <a href="pages/services.html#location">location d'instruments</a> · <a href="pages/shop.html">boutique de matériel</a> · <a href="pages/configurateur.html">configurateur 3D et devis</a> · <a href="pages/promo-service.html">pages vitrine pour artistes</a> · <a href="pages/evenement.html">billetterie</a> · <a href="pages/academy.html">formation et Academy</a> · <a href="https://community.pyramidrecord.com/">communauté</a> — <a href="pages/services.html"><b>voir tous nos services →</b></a></p>
+      <p data-i18n="ade9eb32" class="hero__more">Aussi chez nous : <a href="pages/services.html#live">sonorisation et live</a> · <a href="pages/configurateur.html">configurateur 3D et devis</a> · <a href="pages/shop.html">boutique de matériel</a> — <a href="pages/services.html"><b>tous nos services →</b></a></p>
       <div class="hero__cta">
         <a data-i18n="444a88e3" class="btn btn--lg" href="pages/booking.html">Réserver une session</a>
         <a data-i18n="8a1f1c6c" class="btn btn--ghost btn--lg" href="pages/configurateur.html">Demander un devis</a>

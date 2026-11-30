@@ -1,24 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pyramidrecord.com/</loc><priority>1.0</priority></url>
-  <url><loc>https://pyramidrecord.com/pages/studio.html</loc><priority>0.8</priority></url>
-  <url><loc>https://pyramidrecord.com/pages/services.html</loc><priority>0.8</priority></url>
-  <url><loc>https://pyramidrecord.com/pages/discography.html</loc><priority>0.8</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/booking.html</loc><priority>0.9</priority></url>
   <url><loc>https://pyramidrecord.com/pages/academy.html</loc><priority>0.8</priority></url>
-  <url><loc>https://pyramidrecord.com/pages/gallery.html</loc><priority>0.6</priority></url>
-  <url><loc>https://pyramidrecord.com/pages/shop.html</loc><priority>0.7</priority></url>
-  <url><loc>https://pyramidrecord.com/pages/configurateur.html</loc><priority>0.7</priority></url>
-  <url><loc>https://pyramidrecord.com/pages/guide-configurateur.html</loc><priority>0.5</priority></url>
-  <url><loc>https://pyramidrecord.com/pages/outils.html</loc><priority>0.6</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/discography.html</loc><priority>0.8</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/services.html</loc><priority>0.8</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/studio.html</loc><priority>0.8</priority></url>
   <url><loc>https://pyramidrecord.com/pages/about.html</loc><priority>0.7</priority></url>
-  <url><loc>https://pyramidrecord.com/pages/partenaires.html</loc><priority>0.6</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/blog.html</loc><priority>0.7</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/configurateur.html</loc><priority>0.7</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/contact.html</loc><priority>0.7</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/shop.html</loc><priority>0.7</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/matthieu-lys-mangenda.html</loc><priority>0.6</priority></url>
   <url><loc>https://pyramidrecord.com/pages/communaute.html</loc><priority>0.6</priority></url>
   <url><loc>https://pyramidrecord.com/pages/evenement.html</loc><priority>0.6</priority></url>
-  <url><loc>https://pyramidrecord.com/pages/contact.html</loc><priority>0.7</priority></url>
-  <url><loc>https://pyramidrecord.com/pages/booking.html</loc><priority>0.9</priority></url>
-  <url><loc>https://pyramidrecord.com/pages/blog.html</loc><priority>0.7</priority></url>
-  <url><loc>https://pyramidrecord.com/pages/article-octapad.html</loc><priority>0.5</priority></url>
-  <url><loc>https://pyramidrecord.com/pages/artists/matthieu-lys-mangenda.html</loc><priority>0.6</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/gallery.html</loc><priority>0.6</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/outils.html</loc><priority>0.6</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/partenaires.html</loc><priority>0.6</priority></url>
   <url><loc>https://pyramidrecord.com/pages/promo/matthieu-lys-mangenda.html</loc><priority>0.6</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/blog/article-erreurs-eq.html</loc><priority>0.5</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/blog/article-gain-staging.html</loc><priority>0.5</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/blog/article-ia-musique.html</loc><priority>0.5</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/blog/article-kick-basse.html</loc><priority>0.5</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/blog/article-masquage-frequences.html</loc><priority>0.5</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/blog/article-octapad.html</loc><priority>0.5</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/blog/article-voix-dans-le-mix.html</loc><priority>0.5</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/guide-configurateur.html</loc><priority>0.5</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/promo-service.html</loc><priority>0.5</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/promo.html</loc><priority>0.5</priority></url>
   <url><loc>https://pyramidrecord.com/pages/promo/elohim-le-fort.html</loc><priority>0.5</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/abigael-bonheur-lwanzo.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/acsa-olangi-kaseya.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/agenors-kabongo.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/andrine-musansi.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/bethel-lopema-m.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/billy-bilomba.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/billy-kabongo.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/billy-nuee.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/dan-ngoy.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/deborah-luvi.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/deborah-situ-pm.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/elvie-pambu.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/enoch-amisi.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/enoch-mulopo.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/fabrice-mulaja.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/fally-ipupa.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/giresse-mafuta.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/grace-mutombo.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/groupe-pyramide.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/hatthie-kashoba.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/henoch-junior-yamba.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/henri-papa-mulaja.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/heritier-wata.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/isaac-bukasa.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/jeremie-dex-m.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/jeremie-vase.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/john-lusala.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/josue-et-caleb-bitha.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/junior-kabongo.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/maman-helene-dikoka.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/melodie-omas.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/mike-flor-mulumba.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/mom-generose-wamudjulu.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/nelson-kikem.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/onesime-kalala.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/pasteur-billy-tshilenge.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/pasteur-lifoko-du-ciel.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/pasteur-moise-mbiye.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/paul-bakenda.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/roland-muanga.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/ruth-obweng.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/salem-mosengo.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/seth-mulumba.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/sharon-mbungu-akinseye.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/sr-bena.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/stevie-wonderson.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/thethe-makabi-m.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/artists/tresor-lianza.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/promo/agenors-kabongo.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/promo/elvie-pambu.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/promo/john-lusala.html</loc><priority>0.4</priority></url>
+  <url><loc>https://pyramidrecord.com/pages/promo/roland-muanga.html</loc><priority>0.4</priority></url>
 </urlset>

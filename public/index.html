@@ -358,21 +358,6 @@
     </div>
   </div>
 
-  <!-- REPERTOIRES (separated) -->
-  <section class="section wrap reveal" style="padding-top:0">
-    <p data-i18n="df3430b3" class="eyebrow">Nos répertoires</p>
-    <div class="rep-list">
-      <a class="rep-item" href="pages/discography.html">
-        <div><span data-i18n="396a2ef1" class="rep-item__eyebrow">Répertoire spirituel</span><span data-i18n="82df2386" class="rep-item__name">Musique Gospel</span></div>
-        <span data-i18n="75a62be5" class="rep-item__go">Découvrir →</span>
-      </a>
-      <a class="rep-item" href="pages/discography.html">
-        <div><span data-i18n="f9405be6" class="rep-item__eyebrow">Répertoire général</span><span data-i18n="4ca86ba4" class="rep-item__name">Musique Non Gospel</span></div>
-        <span data-i18n="75a62be5" class="rep-item__go">Découvrir →</span>
-      </a>
-    </div>
-  </section>
-
   <!-- QUOTE BAND -->
   <div class="quote-band">
     <div class="ripples" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -390,22 +375,14 @@
     </div>
   </div>
 
-  <!-- ÉCOUTER (audio) — drop a real SoundCloud/Spotify/YouTube embed here -->
+  <!-- ÉCOUTER -->
   <section class="section wrap reveal">
     <div class="sec-head"><h2 data-i18n="ca76a68f" class="h2">Écoutez notre son</h2><a data-i18n="02691313" class="sec-more" href="pages/discography.html">Toute la discographie →</a></div>
-    <p data-i18n="933d9565" class="muted" style="max-width:52ch;margin-bottom:var(--sp-5)">Rien ne vaut l'écoute. Découvrez la qualité de nos productions, directement dans votre navigateur.</p>
-    <div class="ph" style="min-height:170px;border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center">
-      <div style="text-align:center">
-        <svg viewBox="0 0 24 24" style="width:34px;height:34px;fill:var(--gold);margin:0 auto var(--sp-2)"><path d="M8 5v14l11-7z"/></svg>
-        <small data-i18n="7b200680" style="display:block;color:var(--sand)">Lecteur audio · intégrez ici un titre SoundCloud, Spotify ou YouTube</small>
-      </div>
+    <p data-i18n="933d9565" class="muted" style="max-width:52ch;margin-bottom:var(--sp-4)">Rien ne vaut l'écoute. Découvrez la qualité de nos productions, directement dans votre navigateur.</p>
+    <div class="btns" style="display:flex;gap:var(--sp-3);flex-wrap:wrap">
+      <a data-i18n="82df2386" class="btn btn--lg" href="pages/discography.html">Musique Gospel</a>
+      <a data-i18n="4ca86ba4" class="btn btn--ghost btn--lg" href="pages/discography.html">Musique Non Gospel</a>
     </div>
-    <!--
-      POUR ACTIVER : remplacez le bloc .ph ci-dessus par un embed, par ex. SoundCloud :
-      <iframe width="100%" height="166" scrolling="no" frameborder="no"
-        src="https://w.soundcloud.com/player/?url=VOTRE_URL_DE_PISTE&color=%23D9A441"></iframe>
-      ou un embed Spotify / YouTube de votre meilleure production.
-    -->
   </section>
 
   <!-- TÉMOIGNAGES — reintroduce once you have 3 real artist quotes to add here -->
@@ -445,11 +422,6 @@
   <!-- JOURNAL -->
   <section class="section wrap reveal">
     <div class="sec-head"><h2 data-i18n="1dc18d9f" class="h2">Le Blog</h2><a data-i18n="139509d9" class="sec-more" href="pages/blog.html">6 articles →</a></div>
-    <div class="grid grid--3 jgrid">
-      <a class="jcard" href="pages/blog/article-octapad.html"><div data-i18n="a724737f" class="jcard__cat">Prise de son</div><div data-i18n="8a27cb2e" class="jcard__title">Guide de l'Octapad</div></a>
-      <a class="jcard" href="pages/blog/article-masquage-frequences.html"><div data-i18n="11361ef1" class="jcard__cat">Mixage</div><div data-i18n="0a57b415" class="jcard__title">Le masquage de fréquences</div></a>
-      <a class="jcard" href="pages/blog/article-erreurs-eq.html"><div data-i18n="11361ef1" class="jcard__cat">Mixage</div><div data-i18n="02087edc" class="jcard__title">5 erreurs d'EQ que font les débutants</div></a>
-    </div>
   </section>
 
   <!-- WHATSAPP LEAD CAPTURE BAND -->
@@ -468,12 +440,15 @@
 
 
   <!-- PARTENAIRES -->
-  <section class="section wrap reveal">
-    <p data-i18n="e56efd6d" class="eyebrow">Partenaires</p>
-    <h2 data-i18n="1ce990b3" class="h2" style="margin:var(--sp-2) 0 0">Vous gérez un studio, un label ou une église ?</h2>
-    <p data-i18n="f6cd14c7" style="color:var(--sand);max-width:60ch;margin-top:var(--sp-3);line-height:1.7">Placez votre structure devant les artistes et le public de Pyramide Record.</p>
-    <p style="margin-top:var(--sp-4)"><a data-i18n="43655d00" class="btn" href="pages/partenaires.html">Devenir partenaire</a></p>
-  </section>
+  <div class="form-band reveal" style="border-top:none">
+    <div class="form-band__inner wrap">
+      <div>
+        <div data-i18n="1ce990b3" class="form-band__title">Vous gérez un studio, un label ou une église ?</div>
+        <div data-i18n="f6cd14c7" class="form-band__sub">Placez votre structure devant les artistes et le public de Pyramide Record.</div>
+      </div>
+      <a data-i18n="43655d00" class="btn btn--ghost" href="pages/partenaires.html">Devenir partenaire</a>
+    </div>
+  </div>
 </main>
 
 <footer class="footer">

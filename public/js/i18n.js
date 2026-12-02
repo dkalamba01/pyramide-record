@@ -281,6 +281,7 @@
     s.textContent = 'html.i18n-wait body{visibility:hidden}' +
       '.nav__lang{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--hair-2,rgba(255,255,255,.2));border-radius:999px;padding:2px;margin:0 6px}' +
       '.nav__lang button{background:none;border:0;color:inherit;font:inherit;font-size:15px;font-weight:700;letter-spacing:.04em;padding:9px 14px;min-height:40px;border-radius:999px;cursor:pointer;opacity:.65}' +
+      '#site .nav__lang{margin:0 2px}#site .nav__lang button{font-size:13px;padding:5px 9px;min-height:0}' +
       '.nav__lang button[aria-pressed="true"]{background:var(--gold,#e8a552);color:#10161f;opacity:1}' +
       '.nav__lang button:focus-visible{outline:2px solid var(--gold,#e8a552);outline-offset:2px}';
     document.head.appendChild(s);

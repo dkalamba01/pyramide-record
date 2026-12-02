@@ -63,6 +63,7 @@
 
   @media(max-width:860px){ .booking-layout{grid-template-columns:1fr; gap:var(--sp-6)} .grid-2{grid-template-columns:1fr} }
   @media(max-width:420px){ .formcard{padding:var(--sp-5)} .step{grid-template-columns:32px 1fr; gap:var(--sp-2)} .form-actions{flex-direction:column} }
+  .svc__fold>summary{cursor:pointer;color:var(--blue);font-size:var(--fs-sm);letter-spacing:var(--ls-wide);padding:var(--sp-2) 0;list-style:none} .svc__fold>summary::-webkit-details-marker{display:none} .svc__fold>summary::after{content:' +';} .svc__fold[open]>summary::after{content:' −';}
 </style>
 <link rel="icon" type="image/png" href="../assets/images/logo.png">
 <link rel="apple-touch-icon" href="../assets/images/logo.png">
@@ -146,10 +147,6 @@
         <div class="formcard" id="booking-form">
           <div class="grid-2">
             <div class="field"><label data-i18n="e4387ade" class="field__label" for="b-prenom">Prénom</label><input data-i18n-attr="placeholder:e4387ade" class="input" id="b-prenom" type="text" placeholder="Prénom"></div>
-            <div class="field"><label data-i18n="7ff20370" class="field__label" for="b-nom">Nom</label><input data-i18n-attr="placeholder:7ff20370" class="input" id="b-nom" type="text" placeholder="Nom"></div>
-          </div>
-          <div class="grid-2">
-            <div class="field"><label data-i18n="0d01e2e8" class="field__label" for="b-email">E-mail</label><input data-i18n-attr="placeholder:494b9c69" class="input" id="b-email" type="email" placeholder="vous@exemple.com"></div>
             <div class="field"><label data-i18n="d3b023ea" class="field__label" for="b-tel">Téléphone</label><input class="input" id="b-tel" type="tel" placeholder="+243 …"></div>
           </div>
           <div class="field">
@@ -166,15 +163,22 @@
               <option data-i18n="43dacf9e">Autre</option>
             </select>
           </div>
-          <div class="grid-2">
-            <div class="field"><label data-i18n="7fc8dee2" class="field__label" for="b-date">Date &amp; heure souhaitées</label><input data-i18n-attr="placeholder:7fa88f92" class="input" id="b-date" type="text" placeholder="Ex : 15 août, après-midi"></div>
+          <div class="field"><label data-i18n="7fc8dee2" class="field__label" for="b-date">Date &amp; heure souhaitées</label><input data-i18n-attr="placeholder:7fa88f92" class="input" id="b-date" type="text" placeholder="Ex : 15 août, après-midi"></div>
+          <div class="field"><label data-i18n="7dff2ce9" class="field__label" for="b-msg">Détails du projet</label><textarea class="textarea" id="b-msg" placeholder="Décrivez vos besoins, vos références sonores, vos dates."></textarea></div>
+          <details class="svc__fold" style="margin-bottom:var(--sp-4)">
+            <summary><span data-i18n="bk000001">Plus d'informations (facultatif)</span></summary>
+            <div class="grid-2" style="margin-top:var(--sp-3)">
+            <div class="field"><label data-i18n="7ff20370" class="field__label" for="b-nom">Nom</label><input data-i18n-attr="placeholder:7ff20370" class="input" id="b-nom" type="text" placeholder="Nom"></div>
+            <div class="field"><label data-i18n="0d01e2e8" class="field__label" for="b-email">E-mail</label><input data-i18n-attr="placeholder:494b9c69" class="input" id="b-email" type="email" placeholder="vous@exemple.com"></div>
+            </div>
+            <div class="grid-2">
             <div class="field"><label data-i18n="a485e435" class="field__label" for="b-titres">Nombre de titres</label><input data-i18n-attr="placeholder:7c61c35c" class="input" id="b-titres" type="text" placeholder="Ex : 3"></div>
-          </div>
+            </div>
           <div class="field">
             <label data-i18n="803f1493" class="field__label" for="b-budget">Budget approximatif <span style="color:var(--ash);text-transform:none;letter-spacing:0">(optionnel)</span></label>
             <input data-i18n-attr="placeholder:14a84be4" class="input" id="b-budget" type="text" placeholder="Ex : 200–500 $">
           </div>
-          <div class="field"><label data-i18n="7dff2ce9" class="field__label" for="b-msg">Détails du projet</label><textarea class="textarea" id="b-msg" placeholder="Décrivez vos besoins, vos références sonores, vos dates."></textarea></div>
+          </details>
 
           <div class="form-actions">
             <button data-i18n="3fa843c9" class="btn" type="button" id="btn-reserve">Demander la réservation</button>

@@ -168,3 +168,21 @@
     try { localStorage.setItem('pr-theme', next); } catch (e) {}
   });
 })();
+/* Bouton WhatsApp flottant (toutes les pages) */
+(function () {
+  if (document.getElementById('wa-fab')) return;
+  var lang = (document.documentElement.getAttribute('lang') || 'fr').slice(0, 2);
+  var msg = lang === 'en' ? 'Hello, I would like some information about Pyramide Record.' : 'Bonjour, je voudrais des informations sur Pyramide Record.';
+  var label = lang === 'en' ? 'Chat on WhatsApp' : 'Écrire sur WhatsApp';
+  var st = document.createElement('style');
+  st.textContent = '#wa-fab{position:fixed;right:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:30px;background:#25d366;color:#06240f;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}#wa-fab:hover{background:#3be37a}#wa-fab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media print{#wa-fab{display:none}}';
+  document.head.appendChild(st);
+  var a = document.createElement('a');
+  a.id = 'wa-fab';
+  a.href = 'https://wa.me/243819797568?text=' + encodeURIComponent(msg);
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg><span></span>';
+  a.querySelector('span').textContent = label;
+  document.body.appendChild(a);
+})();

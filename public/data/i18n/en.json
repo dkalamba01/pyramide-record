@@ -1821,5 +1821,10 @@
   "8bfbbe43": "See rental prices (13 items)",
   "8a9a25f2": "No obligation. We reply quickly.",
   "c38cbca4": "No live stream right now? Upcoming lives are announced on our YouTube channel.",
-  "48f42372": "View the YouTube channel"
+  "48f42372": "View the YouTube channel",
+  "it000001": "Instrument tuner",
+  "it000002": "Choose your instrument and tuning: the tool recognizes the string you play and tells you whether to tune up or down. Tap a string to hear the target note.",
+  "it000003": "Instrument",
+  "it000004": "Tuning",
+  "it000005": "Automatic detection"
 }

@@ -1791,5 +1791,10 @@
 "ff2929ca": "Carré",
 "ff467d00": "Le plan 3D ne peut pas s'afficher",
 "ff7a939f": "Enregistrement · Mixage<a class=\"bio-release-listen\" href=\"https://youtu.be/MoFntbFaW88\" target=\"_blank\" rel=\"noopener\">Écouter →</a>",
-"ff93a537": "Tarif Essentiel confirmé. Tarifs Complet et Signature proposés à titre indicatif — à valider avant mise en ligne. Résiliable à tout moment."
+"ff93a537": "Tarif Essentiel confirmé. Tarifs Complet et Signature proposés à titre indicatif — à valider avant mise en ligne. Résiliable à tout moment.",
+"it000001": "Accordeur d'instruments",
+"it000002": "Choisissez votre instrument et son accordage : l'outil reconnaît la corde que vous jouez et vous dit s'il faut monter ou descendre. Touchez une corde pour entendre la note à obtenir.",
+"it000003": "Instrument",
+"it000004": "Accordage",
+"it000005": "Détection automatique"
 }

@@ -173,6 +173,15 @@
         <label><span data-i18n="1f1d00f0">La4 (Hz)</span> <input type="number" id="uA" value="440" min="415" max="466"></label>
         <div class="row"><button data-i18n="f40d1642" class="btn" id="ugo">Démarrer</button></div></div>
 
+      <div class="tool" id="t-ins" data-c="mus"><h2 data-i18n="it000001">Accordeur d'instruments</h2><p data-i18n="it000002" class="d">Choisissez votre instrument et son accordage : l'outil reconnaît la corde que vous jouez et vous dit s'il faut monter ou descendre. Touchez une corde pour entendre la note à obtenir.</p>
+        <label><span data-i18n="it000003">Instrument</span> <select id="iin"></select></label>
+        <label><span data-i18n="it000004">Accordage</span> <select id="iun"></select></label>
+        <div class="row" id="istr" style="margin:10px 0"></div>
+        <div class="big"><span id="inn">—</span> <small id="inh" style="font-size:14px;opacity:.7"></small></div>
+        <div class="needle"><b></b><i id="ineedle"></i></div><p data-i18n="3db39f54" class="d" id="inc">Appuyez sur Démarrer et autorisez le micro.</p>
+        <label><span data-i18n="1f1d00f0">La4 (Hz)</span> <input type="number" id="iA" value="440" min="415" max="466"></label>
+        <div class="row"><button data-i18n="f40d1642" class="btn" id="igo">Démarrer</button><button data-i18n="it000005" class="chip" id="iauto" type="button">Détection automatique</button></div></div>
+
       <div class="tool" id="t-amp" data-c="snd"><h2 data-i18n="e37f1a95">Enceintes et ampli : impédance</h2><p data-i18n="20759e82" class="d">Peut-on brancher plusieurs enceintes sur un ampli sans le brûler ? Entrez les valeurs écrites derrière vos appareils.</p>
         <label><span data-i18n="e3363f4c">Nombre d'enceintes</span> <input type="number" id="an" value="2" min="1" max="16"></label>
         <label><span data-i18n="7cc2311e">Impédance d'une enceinte (Ω)</span> <select id="az"><option>4</option><option selected>8</option><option>16</option></select></label>
@@ -343,8 +352,8 @@ function delay(){var d=+$('dd').value||0,t=+$('dt').value,c=331.3+.606*(isNaN(t)
 
 /* accordeur */
 var uStream=null,uRaf=0,uBuf=null;
-function pitch(b,sr){var n=b.length,rms=0,i;for(i=0;i<n;i++)rms+=b[i]*b[i];if(Math.sqrt(rms/n)<.01)return -1;
- var minL=Math.floor(sr/1200),maxL=Math.floor(sr/60),best=-1,bc=0,c=new Float32Array(maxL+2);
+function pitch(b,sr,fmin){var n=b.length,rms=0,i;for(i=0;i<n;i++)rms+=b[i]*b[i];if(Math.sqrt(rms/n)<.01)return -1;
+ var minL=Math.floor(sr/1200),maxL=Math.floor(sr/(fmin||60)),best=-1,bc=0,c=new Float32Array(maxL+2);
  for(var l=minL;l<=maxL+1;l++){var s=0;for(i=0;i<n-l;i++)s+=b[i]*b[i+l];c[l]=s}
  var c0=0;for(i=0;i<n;i++)c0+=b[i]*b[i];
  for(l=minL+1;l<=maxL;l++){if(c[l]>c[l-1]&&c[l]>=c[l+1]&&c[l]>.9*c0*.55&&c[l]>bc*1.0){if(c[l]>bc){bc=c[l];best=l}}}
@@ -359,6 +368,39 @@ $('ugo').onclick=function(){var btn=this;if(uStream){uStream.getTracks().forEach
  if(!navigator.mediaDevices){$('uc').textContent='Micro non disponible sur ce navigateur.';return}
  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(s){uStream=s;var c=ac(),src=c.createMediaStreamSource(s),an=c.createAnalyser();an.fftSize=4096;src.connect(an);btn.textContent='Arrêter';$('uc').textContent='Écoute… jouez une note.';var b=new Float32Array(an.fftSize),last=0;
   (function loop(){uRaf=requestAnimationFrame(loop);an.getFloatTimeDomainData(b);var f=pitch(b,c.sampleRate);if(f>0){last=Date.now();showNote(f)}else if(Date.now()-last>1500){$('un').textContent='—';$('uh').textContent='';$('uc').textContent='Écoute… jouez une note.'}})()}).catch(function(){$('uc').textContent='Accès au micro refusé. Autorisez-le dans votre navigateur.'})};
+/* accordeur d'instruments */
+var INS=[
+['Guitare',[['Standard (Mi La Ré Sol Si Mi)',[40,45,50,55,59,64]],['Ré grave (Drop D)',[38,45,50,55,59,64]],['Un demi-ton plus bas (Mi♭)',[39,44,49,54,58,63]],['Un ton plus bas (Ré)',[38,43,48,53,57,62]],['DADGAD',[38,45,50,55,57,62]],['Open G (Sol ouvert)',[38,43,50,55,59,62]],['Open D (Ré ouvert)',[38,45,50,54,57,62]]]],
+['Guitare basse',[['4 cordes (Mi La Ré Sol)',[28,33,38,43]],['5 cordes (Si Mi La Ré Sol)',[23,28,33,38,43]],['Drop D',[26,33,38,43]]]],
+['Ukulélé',[['Standard (Sol Do Mi La)',[67,60,64,69]],['Baryton (Ré Sol Si Mi)',[50,55,59,64]]]],
+['Violon',[['Standard (Sol Ré La Mi)',[55,62,69,76]]]],
+['Alto',[['Standard (Do Sol Ré La)',[48,55,62,69]]]],
+['Violoncelle',[['Standard (Do Sol Ré La)',[36,43,50,57]]]],
+['Mandoline',[['Standard (Sol Ré La Mi)',[55,62,69,76]]]],
+['Banjo 5 cordes',[['Open G (Sol Ré Sol Si Ré)',[67,50,55,59,62]]]]];
+var iStream=null,iRaf=0,iLock=-1,iTone=null;
+function iFreq(m){return (+$('iA').value||440)*Math.pow(2,(m-69)/12)}
+function iName(m){return NN[((m%12)+12)%12]+(Math.floor(m/12)-1)}
+function iCur(){return INS[+$('iin').value][1][+$('iun').value][1]}
+function iFillT(){var t=INS[+$('iin').value][1],h='';t.forEach(function(x,k){h+='<option value="'+k+'">'+x[0]+'</option>'});$('iun').innerHTML=h;iStrings()}
+function iStrings(){var n=iCur(),h='';n.forEach(function(m,k){h+='<button type="button" class="chip" data-k="'+k+'">'+iName(m)+'</button>'});$('istr').innerHTML=h;iLock=-1;iMark(-1)}
+function iMark(k){[].forEach.call($('istr').children,function(b,i){b.classList.toggle('on',i===k);b.style.outline=(i===iLock)?'2px solid var(--gold,#f2b632)':''})}
+function iPlay(m){var c=ac();if(iTone){try{iTone.stop()}catch(e){}}var o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=iFreq(m);g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.25,c.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+1.6);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+1.7);iTone=o}
+$('iin').innerHTML=INS.map(function(x,k){return '<option value="'+k+'">'+x[0]+'</option>'}).join('');
+$('iin').onchange=iFillT;$('iun').onchange=iStrings;$('iA').onchange=iStrings;
+$('istr').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=+b.dataset.k;iLock=k;iMark(k);iPlay(iCur()[k]);$('inc').textContent='Corde choisie : '+iName(iCur()[k])+'. Jouez-la près du micro.'};
+$('iauto').onclick=function(){iLock=-1;iMark(-1);$('inc').textContent=iStream?'Écoute… jouez une corde.':'Appuyez sur Démarrer et autorisez le micro.'};
+function iShow(f){var n=iCur(),best=0,bc=1e9,k,c;
+ if(iLock>=0)best=iLock;else for(k=0;k<n.length;k++){c=Math.abs(1200*Math.log(f/iFreq(n[k]))/Math.LN2);if(c<bc){bc=c;best=k}}
+ var cents=Math.round(1200*Math.log(f/iFreq(n[best]))/Math.LN2);
+ $('inn').textContent=iName(n[best]);$('inh').textContent=f.toFixed(1)+' Hz';iMark(best);
+ $('ineedle').style.left=(50+Math.max(-50,Math.min(50,cents))*.9-.5)+'%';
+ $('inc').textContent=Math.abs(cents)<=5?'Juste ✓':(cents<0?'Trop bas de '+(-cents)+' cents : montez':'Trop haut de '+cents+' cents : descendez')}
+$('igo').onclick=function(){var btn=this;if(iStream){iStream.getTracks().forEach(function(t){t.stop()});iStream=null;cancelAnimationFrame(iRaf);btn.textContent='Démarrer';return}
+ if(!navigator.mediaDevices){$('inc').textContent='Micro non disponible sur ce navigateur.';return}
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(s){iStream=s;var c=ac(),src=c.createMediaStreamSource(s),an=c.createAnalyser();an.fftSize=8192;src.connect(an);btn.textContent='Arrêter';$('inc').textContent='Écoute… jouez une corde.';var b=new Float32Array(an.fftSize),last=0,tick=0;
+  (function loop(){iRaf=requestAnimationFrame(loop);if(++tick%3)return;an.getFloatTimeDomainData(b);var n=iCur(),f=pitch(b,c.sampleRate,Math.max(20,iFreq(Math.min.apply(null,n))*.8));if(f>0){last=Date.now();iShow(f)}else if(Date.now()-last>1500){$('inn').textContent='—';$('inh').textContent='';$('inc').textContent='Écoute… jouez une corde.'}})()}).catch(function(){$('inc').textContent='Accès au micro refusé. Autorisez-le dans votre navigateur.'})};
+iFillT();
 /* ampli */
 function amp(){var n=Math.max(1,+$('an').value||1),z=+$('az').value,m=+$('am').value,w=$('aw').value,P=+$('ap').value||0,R=+$('ar').value||0,t=w==='p'?z/n:z*n,e=$('av');
  $('at').textContent=(Math.round(t*100)/100).toString().replace('.',',');var h='',cls='ok';
@@ -451,7 +493,7 @@ function bud(){var t=$('bt').value,n=+$('bp').value||1,B=+$('bb').value||0,L=PK[
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('/sw-outils.js').catch(function(){});
 })();
 
-(function(){var CAP=6,open=false,tools=[].slice.call(document.querySelectorAll('.tool')),chips=[].slice.call(document.querySelectorAll('#flt .chip')),grid=document.querySelector('.tools');
+(function(){var CAP=7,open=false,tools=[].slice.call(document.querySelectorAll('.tool')),chips=[].slice.call(document.querySelectorAll('#flt .chip')),grid=document.querySelector('.tools');
 var wrap=document.createElement('div');wrap.className='tools-more';wrap.innerHTML='<button type="button" class="btn btn--ghost">Voir tous les outils</button>';grid.parentNode.insertBefore(wrap,grid.nextSibling);
 function upd(){var on=document.querySelector('#flt .chip.on'),all=!on||!on.dataset.f,cap=all&&!open;tools.forEach(function(t,i){t.classList.toggle('is-capped',cap&&i>=CAP)});wrap.hidden=!cap}
 wrap.firstChild.onclick=function(){open=true;upd()};
